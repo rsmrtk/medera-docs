@@ -13,7 +13,10 @@ Pages rendered by the server itself (setup progress, database update, startup er
 
 The logo is a medical cross made of the letter M and its mirror image.
 
+The init containers also replace the name in interface texts, the teal of the illustrations, the built-in logo sprites and the images of the older administration pages (`legacyui`). Texts of those pages and the application name come from configuration that the `initializer` module loads. The identifier type "OpenMRS ID" becomes "Medera ID" in `app-seed.sh`, after the demo patients exist, because the generator finds it by its upstream name.
+
 ## Cost
-- Illustrations inside the application keep the OpenMRS colours.
-- The login page keeps the "Built with OpenMRS" note, which credits the upstream project.
-- URL paths, the database schema and API names still say `openmrs`.
+- No screen credits OpenMRS any more; the README of the `medera` repository does.
+- The rewrite adds about 20 seconds to a frontend pod start, and browsers revalidate scripts instead of caching them for a year.
+- URL paths, the database schema, API names and code identifiers still say `openmrs`.
+- Service colours in the appointment calendar and the chart palette stay as they are.
