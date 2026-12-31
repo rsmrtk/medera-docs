@@ -13,7 +13,7 @@ The log shows the failed step: no `lastRecoverableTime` (binlog archiving does n
 1. Choose a time before the incident (UTC), not later than `lastRecoverableTime`:
    `k -n medera get pointintimerecovery medera-db -o jsonpath='{.status.lastRecoverableTime}'`.
 2. Stop writes: `k -n medera scale deploy/backend --replicas=0`.
-3. Create a new instance with PITR, as in `deploy/components/dr/restore-test.sh` of `medera`: `bootstrapFrom.pointInTimeRecoveryRef` and `targetRecoveryTime`, replication on, 2 replicas. Wait for `BinlogsReplayed`, not only for `Ready`.
+3. Create a new instance with PITR, as in `deploy/components/dr/restore-test.sh` of `medera`: `bootstrapFrom.pointInTimeRecoveryRef` and `targetRecoveryTime`, replication on, 2 replicas. Wait for `BinlogsReplayed`, not only for `Ready`. If the PITR job fails with `Decoding of base64 string failed`, check that its pod has `/tmp`: `k get mutatingpolicy pitr-restore-tmp` ([ADR-0017](../adr/0017-pitr-restore-tmp.md)).
 4. Compare `SELECT COUNT(*) FROM openmrs.patient` and the latest records with what you expect.
 5. Point the backend at the new instance (`OMRS_DB_HOSTNAME` = `<new>-primary`) through a pull request. Do not delete the old instance until the result is verified.
 6. `k -n medera scale deploy/backend --replicas=1`, then `make test-app ENV=prod`.
