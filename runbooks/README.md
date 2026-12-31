@@ -1,9 +1,9 @@
 # Runbooks
 
-Every alert links to one of these pages. In all commands `k` means `kubectl --context k3d-medera-prod`; for staging use `k3d-medera-staging`.
+Every alert links to one of these pages. In all commands `k` means `kubectl --context medera`; for staging use `medera-staging`.
 
 ```sh
-k() { kubectl --context k3d-medera-prod "$@"; }
+k() { kubectl --context medera "$@"; }
 ```
 
 | Alert | Runbook |

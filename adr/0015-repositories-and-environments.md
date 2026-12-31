@@ -12,7 +12,7 @@ Medera started as one repository and one cluster. Game days, upgrades and tests 
 | Separate cluster | full isolation, platform upgrades can be tested | twice the memory |
 
 ## Decision
-**Two identical clusters**, `medera-staging` and `medera-prod`. Same nodes, resources, DB replica, backups, policies and SLOs. Each has its own Argo CD, OpenBao, Grafana and backup storage. Differences are limited to `medera-envs`: domain, ports, sync mode, trusted signer and alert receiver.
+**Two identical clusters**, `medera-staging` and `medera` (prod). Same nodes, resources, DB replica, backups, policies and SLOs. Each has its own Argo CD, OpenBao, Grafana and backup storage. Differences are limited to `medera-envs`: domain, ports, sync mode, trusted signer and alert receiver.
 
 **Five repositories:**
 
