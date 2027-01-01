@@ -12,6 +12,7 @@ curl -s "localhost:9115/probe?module=https_medera&target=https://$svc.envoy-gate
 - 503 from Envoy without an upstream: the backend is not ready, go to step 2.
 - 404: the route (`k -n medera get httproute medera -o yaml`, conditions `Accepted` and `ResolvedRefs`).
 - The probe is fine but the browser fails: the shared edge proxy (`docker logs medera-edge`) or dnsmasq. Run `make shared ENV=prod`.
+- Everything hung, metrics have a gap and load is in the hundreds: the OrbStack VM got no CPU time from the Mac. Look at what runs on the Mac (`grep 'health check failed' ~/.orbstack/log/vmgr.log` shows when). Close it, then check the DB replica and the backend.
 - Everything timed out after an OrbStack restart: stale Cilium node IPs. Run `make bootstrap ENV=prod`.
 
 ## 2. Backend
@@ -22,6 +23,7 @@ k -n medera get events --sort-by=.lastTimestamp | tail -20
 ```
 - `CrashLoopBackOff` or `OOMKilled`: memory limit 3Gi, `-Xmx2g`. Check `lastState`.
 - Long startup (the startup probe allows 60 min): normal after a schema update, check the Liquibase log.
+- `Listener.contextInitialized ... Failed to obtain JDBC connection`: the DB was lost during the start. The startup probe restarts the container by itself.
 - `Communications link failure`: go to step 3.
 - Rejected at admission (`verify-signatures`, `trusted-registry`): the image is not from the mirror or is not signed for this environment (ADR-0012).
 
